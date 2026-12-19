@@ -249,7 +249,7 @@ def index(cfg, state):
     # Only refresh Date when something changed, so idle runs make no commit.
     path = OUT / "Release"
     old = path.read_text() if path.exists() else ""
-    if re.sub(r"^Date: .*\n", "", old, flags=re.M) != rel:
+    if not old.startswith("Date: ") or old.split("\n", 1)[1] != rel:
         date = time.strftime("%a, %d %b %Y %H:%M:%S UTC", time.gmtime())
         path.write_text(f"Date: {date}\n{rel}")
 
