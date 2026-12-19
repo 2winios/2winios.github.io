@@ -246,7 +246,12 @@ def index(cfg, state):
             f" {hashlib.new(algo, d).hexdigest()} {len(d)} {n}\n" for n, d in variants.items())
     for n, d in variants.items():
         (OUT / n).write_bytes(d)
-    (OUT / "Release").write_text(rel)
+    # Only refresh Date when something changed, so idle runs make no commit.
+    path = OUT / "Release"
+    old = path.read_text() if path.exists() else ""
+    if re.sub(r"^Date: .*\n", "", old, flags=re.M) != rel:
+        date = time.strftime("%a, %d %b %Y %H:%M:%S UTC", time.gmtime())
+        path.write_text(f"Date: {date}\n{rel}")
 
 
 def main():
