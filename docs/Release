@@ -1,0 +1,18 @@
+Origin: ohmygodvt95 AIO
+Label: ohmygodvt95 AIO
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm
+Components: main
+Description: Bo cai all-in-one ca nhan
+MD5Sum:
+ e9db5a2c5a0f1d1a4621192fc66d44bd 15177 Packages
+ 98e970e42aaa5f4f91711d11306274f3 4520 Packages.gz
+ 91edd383bdb54bc809b0025fdfb03d03 4550 Packages.bz2
+ 1199268f84366d7c9c1dab06a7be4286 4364 Packages.xz
+SHA256:
+ d1f210f8528071f9ca3e9cb32388d5cdf862b29aba496446b9649c9217c07834 15177 Packages
+ 3fc2626463569bcf9d60ce5ef08bd40f0d5aec85fc03a5e972490a410ed3114d 4520 Packages.gz
+ 534cb595b4e89a43fff114890036cd542786812c090049017104f801910ba362 4550 Packages.bz2
+ 09d9e7cf4b4eadaf8cfcabd194fce967a6a3e30cd741d7a24574a42703042d49 4364 Packages.xz

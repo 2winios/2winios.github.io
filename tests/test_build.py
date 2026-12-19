@@ -1,0 +1,65 @@
+import sys, tempfile, unittest
+from pathlib import Path
+from unittest import mock
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import build
+
+CFG = {"prefix": "x", "maintainer": "m <m@m>", "meta_version": "1", "revision": "+aio1",
+       "upstreams": ["http://u/"],
+       "stages": [{"id": "base", "name": "b", "system": ["ldid"], "mirror": []},
+                  {"id": "all", "name": "a", "system": [], "mirror": ["p"]}]}
+
+
+def deb(ver, script=b"#!/bin/sh\nkillall -9 SpringBoard backboardd || true\nkillall -9 other\n"):
+    return build.ar_write([("debian-binary", b"2.0\n"), ("control.tar.gz", build.control_tar({
+        "control": f"Package: p\nVersion: {ver}\nArchitecture: iphoneos-arm\n".encode(),
+        "postinst": script})), ("data.tar.gz", b"DATA")])
+
+
+class T(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        build.OUT = Path(self.tmp.name)
+        (build.OUT / "debs").mkdir()
+        self.state, self.warn = {}, []
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_sync(self, ver, raw=None, size=None, index=None):
+        import hashlib
+        raw = raw or deb(ver)
+        idx = index or (f"Package: p\nVersion: {ver}\nFilename: ./debs/p.deb\n"
+                        f"Size: {size or len(raw)}\nMD5Sum: {hashlib.md5(raw).hexdigest()}\n").encode()
+        with mock.patch.object(build, "fetch", lambda u: idx if u.endswith("Packages") else raw):
+            build.sync(CFG, self.state, self.warn.append)
+
+    def test_update_and_repack(self):
+        self.run_sync("1.0")
+        self.run_sync("1.1")
+        self.assertEqual(self.state["p"]["version"], "1.1")
+        build.index(CFG, self.state)
+        files = build.control_files((build.OUT / self.state["p"]["file"]).read_bytes())
+        self.assertIn(b"Version: 1.1+aio1", files["control"])
+        self.assertIn(b"Pre-Depends: x.base", files["control"])
+        self.assertNotIn(b"SpringBoard", files["postinst"])
+        self.assertIn(b"killall -9 other", files["postinst"])
+        self.assertEqual(len(list((build.OUT / "debs").glob("p_*"))), 1)
+
+    def test_failures_keep_previous(self):
+        self.run_sync("1.0")
+        before = dict(self.state["p"])
+        self.run_sync("0.9")                                  # downgrade
+        self.run_sync("1.0", raw=deb("1.0", b"#!/bin/sh\n"))  # silently changed
+        self.run_sync("1.2", size=5)                          # truncated
+        self.run_sync("1.3", index=b"<html>error</html>")     # broken index
+        self.assertEqual(self.state["p"], before)
+        self.assertGreaterEqual(len(self.warn), 4)
+
+    def test_never_publish_incomplete(self):
+        with self.assertRaises(SystemExit):
+            build.index(CFG, {})
+
+
+if __name__ == "__main__":
+    unittest.main()

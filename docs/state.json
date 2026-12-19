@@ -1,0 +1,122 @@
+{
+ "ch.ringwald.hidsupport": {
+  "file": "debs/ch.ringwald.hidsupport_1.4.6+aio1_s1.deb",
+  "index_md5": "e9dbb4d93e3bc1e271e6497ae1e084c4",
+  "upstream_sha256": "36f75af18058c114b8120f2fcad5ebcc6e3bfbc50ff5761628eb591e09c0aed6",
+  "version": "1.4.6"
+ },
+ "com.helio.helioapple": {
+  "file": "debs/com.helio.helioapple_1.6.7.741+aio1_s3.deb",
+  "index_md5": "ec7692e46ad1006ef77bdb8dddc06dce",
+  "upstream_sha256": "6ce022fd4425e9c39ec896364a5bd2ad22dbc0de2a26cb7525711ea44c804d4c",
+  "version": "1.6.7.741"
+ },
+ "com.helio.heliogetip": {
+  "file": "debs/com.helio.heliogetip_0.0.2+aio1_s2.deb",
+  "index_md5": "67144c40c4ca55febb3ee12ae61f4cce",
+  "upstream_sha256": "ed63216ebd4157afd4d798dac40d2b2eb7f1b38a114705ef57b6545f86691b39",
+  "version": "0.0.2"
+ },
+ "com.helio.helioinstallipa": {
+  "file": "debs/com.helio.helioinstallipa_3.4.2+aio1_s2.deb",
+  "index_md5": "42c7f30f956b6682899d75ceee2f0cf8",
+  "upstream_sha256": "56c5c521f783109b406c249ad6a417c5f2e23f6f301fa7d6ee0b7a99e64f0cc3",
+  "version": "3.4.2"
+ },
+ "com.helio.heliosearch": {
+  "file": "debs/com.helio.heliosearch_0.1.4+aio1_s2.deb",
+  "index_md5": "6caa3ad8f5de885b164f1a9f2fc9692b",
+  "upstream_sha256": "205a7ac2317f0cb642e6cc62e7c893bacb99a79e0737f81fc54abc0eb74c10cf",
+  "version": "0.1.4"
+ },
+ "com.helio.mousesupport": {
+  "file": "debs/com.helio.mousesupport_1.1.5+aio1_s2.deb",
+  "index_md5": "b58feeb1e5cb9366e12ecf9e6e52d622",
+  "upstream_sha256": "c34a2fb879b8866704bf9d37513fed00aa72ce942046c72f92457ad68ac07ad9",
+  "version": "1.1.5"
+ },
+ "com.helioapple.heliokeychain": {
+  "file": "debs/com.helioapple.heliokeychain_0.0.7+aio1_s2.deb",
+  "index_md5": "d8d7f73807948792d09a4d92c42fa466",
+  "upstream_sha256": "5b3ff1c52116449c9e3c64a33d38801eec59827c47fcaabf0b683bbffa1c62fa",
+  "version": "0.0.7"
+ },
+ "com.opa334.altlist": {
+  "file": "debs/com.opa334.altlist_1.0.11+aio1_s1.deb",
+  "index_md5": "b2dc2a7d981c7e82d724b4b4649e9850",
+  "upstream_sha256": "9527dd050119175cd6e1062a3fe965d4a0359bd5b657148eb07cd59bd524dfdc",
+  "version": "1.0.11"
+ },
+ "com.opa334.libsandy": {
+  "file": "debs/com.opa334.libsandy_1.1.4+aio1_s1.deb",
+  "index_md5": "01b02ac7f9b0b692373e09db58b0fba6",
+  "upstream_sha256": "3c686225266c08492bad27f7d99bc607a35214d334257a6f3c6bca3fde1190a1",
+  "version": "1.1.4"
+ },
+ "com.rbt.useragentchanger": {
+  "file": "debs/com.rbt.useragentchanger_1.1.10+aio1_s2.deb",
+  "index_md5": "cc29085d77d7a54902e273d059e136f4",
+  "upstream_sha256": "19772a47fca9829a32376a6f3bab9fb34da713ea4a42c06214977a964f31c4fd",
+  "version": "1.1.10"
+ },
+ "com.rpetrich.rocketbootstrap": {
+  "file": "debs/com.rpetrich.rocketbootstrap_1.1.0~libhooker2+aio1_s1.deb",
+  "index_md5": "baf051456b187d84a08c45129141a9ff",
+  "upstream_sha256": "6c193c277b455339bea58ea5dd16675bed032f1c3abe8cdb569a80b925e1b3ac",
+  "version": "1.1.0~libhooker2"
+ },
+ "com.yourcompany.heliofakemap": {
+  "file": "debs/com.yourcompany.heliofakemap_0.1.5+aio1_s2.deb",
+  "index_md5": "131253940f37866233f0c5b36f5009ad",
+  "upstream_sha256": "a766837ca9eaf21e97299f4bd2d2f8a2f924d6f04e3027d97093c1ea0b5242b6",
+  "version": "0.1.5"
+ },
+ "gettext-localizations": {
+  "file": "debs/gettext-localizations_2020.10.07+aio1_s1.deb",
+  "index_md5": "82eb0702e065925c6fc7b395478482b7",
+  "upstream_sha256": "a96ea380a12fca6aaedb659b3b1d9c277ca5cb4b86a69f0ae368635f6c714873",
+  "version": "2020.10.07"
+ },
+ "me.jjolano.fmwk.hookkit": {
+  "file": "debs/me.jjolano.fmwk.hookkit_1.0.15+aio1_s1.deb",
+  "index_md5": "ff86866f47a3be3f8d9bb6c4f65b094d",
+  "upstream_sha256": "8c3cbbb8e544b037841071d4eb8d3d4c72aefa79ab46efd6689d4419a7c49db7",
+  "version": "1.0.15"
+ },
+ "me.jjolano.fmwk.modulous": {
+  "file": "debs/me.jjolano.fmwk.modulous_1.0.8+aio1_s1.deb",
+  "index_md5": "ef622a803a599d116d2cd4c44c3d7b84",
+  "upstream_sha256": "c60d201ee39e9e5d0f7e3a827adb53a2e3d01cfc6945fb138738eb7a1391e4db",
+  "version": "1.0.8"
+ },
+ "me.jjolano.fmwk.rootbridge": {
+  "file": "debs/me.jjolano.fmwk.rootbridge_1.0.1+aio1_s1.deb",
+  "index_md5": "55a048eb33aafb6f3a7b792b7184d904",
+  "upstream_sha256": "0bec075deff352772f5d24098835f746e89e9b5a2392d0f7e699dd5d0f48ebae",
+  "version": "1.0.1"
+ },
+ "me.jjolano.hkmodule.substrate": {
+  "file": "debs/me.jjolano.hkmodule.substrate_1.0.8+aio1_s1.deb",
+  "index_md5": "2ed9fc5a3064fea97078a4b8a8b712a8",
+  "upstream_sha256": "dceca38abeae52c86a340be72805dc652884dd461169211ef84551a5d7858cce",
+  "version": "1.0.8"
+ },
+ "me.jjolano.shadow": {
+  "file": "debs/me.jjolano.shadow_3.8.1+aio1_s2.deb",
+  "index_md5": "da1eda6cf3d552a35fb0fa8a8d0c967a",
+  "upstream_sha256": "de99e1d911a7bfb1b1f010d7b4a741fa4c683f01452181afce915c41e98e4ec1",
+  "version": "3.8.1"
+ },
+ "ws.hbang.common": {
+  "file": "debs/ws.hbang.common_1.17.1+aio1_s1.deb",
+  "index_md5": "b34a5e16bb51db7235799aaa0710f2bc",
+  "upstream_sha256": "28e262fedd20c6e4682703a131c5305346a8f7b7a87fc5cd557910aaf4edd784",
+  "version": "1.17.1"
+ },
+ "ws.hbang.newterm3": {
+  "file": "debs/ws.hbang.newterm3_3.0+aio1_s2.deb",
+  "index_md5": "2102bf2c564c5debafe983cfc555a9a4",
+  "upstream_sha256": "10aa26ac7a2e168caa814bdb5b380d8f9b4dfef4a426f4651c96d76b9fb2dd9f",
+  "version": "3.0"
+ }
+}

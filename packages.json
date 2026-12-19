@@ -1,0 +1,57 @@
+{
+  "prefix": "io.github.ohmygodvt95.aio",
+  "maintainer": "ohmygodvt95 <ohmygodvt95@users.noreply.github.com>",
+  "meta_version": "1.0.0",
+  "revision": "+aio1",
+  "upstreams": [
+    "http://cydia.cocobai.com/ng/",
+    "http://cydia.cocobai.com/h15/"
+  ],
+  "stages": [
+    {
+      "id": "base",
+      "name": "AIO 1 - Nen tang",
+      "system": ["ldid", "openssh", "ellekit", "gzip", "sudo"],
+      "mirror": []
+    },
+    {
+      "id": "libs",
+      "name": "AIO 2 - Thu vien",
+      "system": ["preferenceloader", "applist"],
+      "mirror": [
+        "com.rpetrich.rocketbootstrap",
+        "com.opa334.altlist",
+        "com.opa334.libsandy",
+        "me.jjolano.fmwk.modulous",
+        "me.jjolano.fmwk.rootbridge",
+        "me.jjolano.fmwk.hookkit",
+        "me.jjolano.hkmodule.substrate",
+        "gettext-localizations",
+        "ws.hbang.common",
+        "ch.ringwald.hidsupport"
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "AIO 3 - Cong cu",
+      "system": ["curl"],
+      "mirror": [
+        "me.jjolano.shadow",
+        "ws.hbang.newterm3",
+        "com.rbt.useragentchanger",
+        "com.helio.mousesupport",
+        "com.helio.heliogetip",
+        "com.helio.helioinstallipa",
+        "com.yourcompany.heliofakemap",
+        "com.helio.heliosearch",
+        "com.helioapple.heliokeychain"
+      ]
+    },
+    {
+      "id": "all",
+      "name": "AIO - Cai tat ca",
+      "system": [],
+      "mirror": ["com.helio.helioapple"]
+    }
+  ]
+}
