@@ -1,6 +1,6 @@
 # AIO: source APT cá nhân cho iPhone palera1n rootful
 
-Source: https://2winios.github.io/aio/ (repo `2winios/aio`, public). Người dùng cài một gói
+Source: https://2winios.github.io/ (repo `2winios/2winios.github.io`, public). Người dùng cài một gói
 `io.github.2winios.aio.all` trong Sileo là có đủ bộ. Trả lời người dùng bằng tiếng Việt.
 
 ## Cấu trúc
