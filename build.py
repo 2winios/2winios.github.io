@@ -216,7 +216,13 @@ def sync_vendor(cfg, state, warn):
                 algo = {64: hashlib.sha256, 32: hashlib.md5}.get(len(want or ""))
                 if not algo or algo(raw).hexdigest() != want:
                     raise ValueError(f"{name} checksum mismatch")
-                missing = unresolved([s], cfg["bootstrap"] + [p for x in cfg["vendor"] for p in x["packages"]]
+                # The index can differ from the file: trust the file's own control data.
+                got = next(parse(control_files(raw)["control"].decode("utf-8", "replace")))
+                if (got["Package"], got["Version"]) != (name, s["Version"]):
+                    raise ValueError(f"{name}: file contains {got['Package']} {got['Version']}")
+                if got.get("Architecture") not in (ARCH, "all"):
+                    raise ValueError(f"{name}: unexpected architecture {got.get('Architecture')}")
+                missing = unresolved([got], cfg["bootstrap"] + [p for x in cfg["vendor"] for p in x["packages"]]
                                      + [p for st in cfg["stages"] for p in st["mirror"]] + ["mobilesubstrate"])
                 if missing:
                     raise ValueError(f"new dependency, add it to packages.json: {missing}")

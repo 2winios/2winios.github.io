@@ -69,21 +69,29 @@ class T(unittest.TestCase):
         cfg = dict(CFG, bootstrap=[], vendor=[
             {"index": "http://v/Packages", "base": "http://v/", "packages": ["a", "b"]}])
 
-        def run(ver, bad=None, extra=""):
-            idx = "\n".join(f"Package: {n}\nVersion: {ver}\nFilename: {n}.deb\n{extra}SHA256: "
-                            + ("0" * 64 if n == bad else hashlib.sha256(f"{n}{ver}".encode()).hexdigest())
-                            + "\n" for n in "ab").encode()
-            with mock.patch.object(build, "fetch", lambda u: idx if u.endswith("Packages")
-                                   else (u[-5] + ver).encode()):
+        def vdeb(name, ver, extra="", arch="iphoneos-arm"):
+            return build.ar_write([("debian-binary", b"2.0\n"), ("control.tar.gz", build.control_tar({
+                "control": f"Package: {name}\nVersion: {ver}\nArchitecture: {arch}\n{extra}".encode()})),
+                ("data.tar.gz", b"DATA")])
+
+        def run(index_ver, corrupt=False, **b):
+            """Publish index_ver of a and b; keyword arguments alter b's file."""
+            debs = {"a": vdeb("a", index_ver), "b": vdeb(**{"name": "b", "ver": index_ver, **b})}
+            idx = "\n".join(f"Package: {n}\nVersion: {index_ver}\nFilename: {n}.deb\n"
+                            f"SHA256: {hashlib.sha256(d).hexdigest()}\n" for n, d in debs.items()).encode()
+            if corrupt:
+                debs["b"] += b"x"
+            with mock.patch.object(build, "fetch", lambda u: idx if u.endswith("Packages") else debs[u[-5]]):
                 build.sync_vendor(cfg, self.state, self.warn.append)
-        run("1")
-        self.assertEqual((build.OUT / self.state["b"]["file"]).read_bytes(), b"b1")
-        run("2", bad="b")
-        run("3", extra="Depends: newlib\n")
-        self.assertEqual({self.state[n]["version"] for n in "ab"}, {"1"})
-        self.assertEqual(len(self.warn), 2)
-        run("4")
-        self.assertEqual({self.state[n]["version"] for n in "ab"}, {"4"})
+            return {self.state[n]["version"] for n in "ab"}
+        self.assertEqual(run("1"), {"1"})
+        self.assertEqual(run("2", corrupt=True), {"1"})
+        self.assertEqual(run("3", extra="Depends: newlib\n"), {"1"})
+        self.assertEqual(run("4", name="evil"), {"1"})
+        self.assertEqual(run("5", ver="4.9"), {"1"})
+        self.assertEqual(run("6", arch="iphoneos-arm64"), {"1"})
+        self.assertEqual(len(self.warn), 5)
+        self.assertEqual(run("7"), {"7"})
 
     def test_never_publish_incomplete(self):
         with self.assertRaises(SystemExit):
