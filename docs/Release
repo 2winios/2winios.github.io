@@ -1,4 +1,4 @@
-Date: Sun, 20 Dec 2026 03:08:58 UTC
+Date: Sun, 20 Dec 2026 10:39:54 UTC
 Origin: 2winios AIO
 Label: 2winios AIO
 Suite: stable
@@ -8,12 +8,12 @@ Architectures: iphoneos-arm
 Components: main
 Description: Bo cai all-in-one ca nhan
 MD5Sum:
- a86bd827117dc885ecfe535a49d31906 14989 Packages
- 148e2de2aa9e8dfab025f31fad15c642 4513 Packages.gz
- f1d91c2d5548c688b96d12ac2763c56c 4528 Packages.bz2
- 3360bf1f3a9fb995860a6d3ef53fe020 4364 Packages.xz
+ 2b005d61d091c5fff3bf995ce843143d 20878 Packages
+ 809798d1d3d21b17256c5c2a6c461f24 6312 Packages.gz
+ 574c1564d7c97a3849acd7464f87de73 6171 Packages.bz2
+ 6ef5af5b75bb60333bcf629b2a97cb63 6016 Packages.xz
 SHA256:
- 29434d1faea98e96370296f0ed4308c07ea54aff24f464434073de839e16748a 14989 Packages
- f687bd70ca26080c821074f5b182af7ff5944a6ba10ebcc8bc51a3b542485e0d 4513 Packages.gz
- 39db7e6d44fee531fc2376c624caffeb5814e5ce036dbefa18735e7c093ceb81 4528 Packages.bz2
- afe68e0e6d5db10c45d116a019fbcbd4bd59c893f44642570c1f59bfd1b66046 4364 Packages.xz
+ c2c0aaee9f032cede26877e9ec787eb07efa653b93d8007b154ff930768553ef 20878 Packages
+ 1616ebb0d15abaef56c6b7278413e67824fdcb93c12cbec3fa0e16ebdf12bdb6 6312 Packages.gz
+ 56a847d05d8080e1e69fbf59707c5b80af2c2ba2fe58bb267a46c68019f04aa7 6171 Packages.bz2
+ 42c097e25a85f77ea091da2925fab76e6556a608a6b235c9b8575b4b09566f88 6016 Packages.xz

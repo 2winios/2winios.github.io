@@ -56,6 +56,35 @@ class T(unittest.TestCase):
         self.assertEqual(self.state["p"], before)
         self.assertGreaterEqual(len(self.warn), 4)
 
+    def test_repo_is_self_contained(self):
+        # Zebra only sees this repo, not the default palera1n sources.
+        root = Path(build.__file__).parent
+        cfg = build.json.loads((root / "packages.json").read_text())
+        stanzas = list(build.parse((root / "docs/Packages").read_text()))
+        self.assertEqual(build.unresolved(stanzas, cfg["bootstrap"]), [])
+        self.assertTrue(build.unresolved(stanzas, []))
+
+    def test_vendor_is_all_or_nothing(self):
+        import hashlib
+        cfg = dict(CFG, bootstrap=[], vendor=[
+            {"index": "http://v/Packages", "base": "http://v/", "packages": ["a", "b"]}])
+
+        def run(ver, bad=None, extra=""):
+            idx = "\n".join(f"Package: {n}\nVersion: {ver}\nFilename: {n}.deb\n{extra}SHA256: "
+                            + ("0" * 64 if n == bad else hashlib.sha256(f"{n}{ver}".encode()).hexdigest())
+                            + "\n" for n in "ab").encode()
+            with mock.patch.object(build, "fetch", lambda u: idx if u.endswith("Packages")
+                                   else (u[-5] + ver).encode()):
+                build.sync_vendor(cfg, self.state, self.warn.append)
+        run("1")
+        self.assertEqual((build.OUT / self.state["b"]["file"]).read_bytes(), b"b1")
+        run("2", bad="b")
+        run("3", extra="Depends: newlib\n")
+        self.assertEqual({self.state[n]["version"] for n in "ab"}, {"1"})
+        self.assertEqual(len(self.warn), 2)
+        run("4")
+        self.assertEqual({self.state[n]["version"] for n in "ab"}, {"4"})
+
     def test_never_publish_incomplete(self):
         with self.assertRaises(SystemExit):
             build.index(CFG, {})

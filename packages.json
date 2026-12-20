@@ -1,11 +1,32 @@
 {
   "prefix": "io.github.2winios.aio",
   "maintainer": "2winios <2winios@users.noreply.github.com>",
-  "meta_version": "1.0.0",
+  "meta_version": "1.0.1",
   "revision": "+aio1",
   "upstreams": [
     "http://cydia.cocobai.com/ng/",
     "http://cydia.cocobai.com/h15/"
+  ],
+  "vendor": [
+    {
+      "index": "https://strap.palera.in/dists/iphoneos-arm64/1900/main/binary-iphoneos-arm/Packages",
+      "base": "https://strap.palera.in/",
+      "packages": ["ldid", "libplist3", "openssh", "openssh-client", "openssh-server", "openssh-sftp-server", "gzip"]
+    },
+    {
+      "index": "https://ellekit.space/Packages",
+      "base": "https://ellekit.space/",
+      "packages": ["ellekit"]
+    },
+    {
+      "index": "https://repo.palera.in/Packages",
+      "base": "https://repo.palera.in/",
+      "packages": ["preferenceloader", "applist"]
+    }
+  ],
+  "bootstrap": [
+    "firmware", "gsc.armv7", "dpkg", "sudo", "bash", "zsh", "coreutils", "ncurses", "system-cmds",
+    "libiosexec1", "libssl3", "libcrypt2", "libpam2", "libmd0", "libintl8"
   ],
   "stages": [
     {
@@ -34,7 +55,7 @@
     {
       "id": "tools",
       "name": "AIO 3 - Cong cu",
-      "system": ["curl"],
+      "system": [],
       "mirror": [
         "me.jjolano.shadow",
         "ws.hbang.newterm3",

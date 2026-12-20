@@ -353,58 +353,224 @@ Size: 574820
 MD5sum: 9ba3f284486a79fb3dbe0a92cb2958d1
 SHA256: bf113f364079f49b0cceae3fdb4cceee639c43da1a2fb9f315b9e9e3c83ca3ef
 
+Package: ldid
+Version: 2.1.5-procursus7
+Architecture: iphoneos-arm
+Maintainer: Procursus Team <support@procurs.us>
+Depends: libiosexec1 (>= 1.2.2), libssl3, libplist3 (>= 2.2.0)
+Section: Development
+Priority: optional
+Description: pseudo-codesign Mach-O files
+Author: Jay Freeman (saurik) <saurik@saurik.com>
+Installed-Size: 236
+Filename: ./debs/ldid_2.1.5-procursus7.deb
+Size: 72498
+MD5sum: c2d7d27b154df53a2ce34ed47c378565
+SHA256: 0ff838697e2916333a48676346aaa5563c95bac809db807ec416cb7393c7761f
+
+Package: libplist3
+Version: 2.2.0+git20230130.4b50a5a
+Architecture: iphoneos-arm
+Maintainer: Procursus Team <support@procurs.us>
+Replaces: libplist
+Conflicts: libplist
+Provides: libplist (= 99)
+Section: Development
+Priority: standard
+Description: Library for handling Apple binary and XML property lists
+Depends: libiosexec1 (>= 1.2.2)
+Installed-Size: 132
+Filename: ./debs/libplist3_2.2.0+git20230130.4b50a5a.deb
+Size: 44874
+MD5sum: 5c1085926388def497d3e6cbc54ff21c
+SHA256: 6261ff956a1a5944760bc42f6039bce8b55dae2af5722c24a1447d09544f668f
+
+Package: openssh
+Version: 1:0
+Architecture: iphoneos-arm
+Maintainer: Nick Chan <towinchenmi@gmail.com>
+Depends: openssh-client, openssh-server, openssh-sftp-server
+Section: Networking
+Priority: important
+Description: secure shell client and server (metapackage)
+Installed-Size: 8
+Filename: ./debs/openssh_1_0.deb
+Size: 3394
+MD5sum: d8b98483507bf5c544e2c98322f9f5be
+SHA256: 6ffd856742f0fdffb69adca80a739178a0918388a535645eb3824769ed223ce2
+
+Package: openssh-client
+Version: 9.7p1-1
+Architecture: iphoneos-arm
+Maintainer: Nick Chan <towinchenmi@gmail.com>
+Depends: libiosexec1 (>= 1.3.1), libssl3, libcrypt2, libmd0
+Conflicts: openssh (<< 1:0)
+Replaces: openssh (<< 1:0)
+Section: Networking
+Priority: important
+Description: secure shell (SSH) client, for secure access to remote machines
+Installed-Size: 3688
+Filename: ./debs/openssh-client_9.7p1-1.deb
+Size: 739848
+MD5sum: 9e69d30cd936c4121f5e720bcce9204a
+SHA256: 3016e8af7402f58ea7c6fd4062bf47ef6eb82300e3a8d507a488f9b6cc670a7e
+
+Package: openssh-server
+Version: 9.7p1-1
+Architecture: iphoneos-arm
+Maintainer: Nick Chan <towinchenmi@gmail.com>
+Depends: libiosexec1 (>= 1.3.1), libssl3, openssh-client (= 9.7p1-1), openssh-sftp-server, libcrypt2, libpam2, libmd0
+Replaces: openssh (<< 1:0)
+Conflicts: com.midnightchips.localhostssh, openssh (<< 1:0)
+Section: Networking
+Priority: important
+Description: secure shell (SSH) server, for secure access from remote machines
+Installed-Size: 1452
+Filename: ./debs/openssh-server_9.7p1-1.deb
+Size: 381134
+MD5sum: 3ce69890fdf2065ff999ba6df9b6afc7
+SHA256: de8134027534736b124a2661ae3cd3e93a6d6410ad63eed8c2fa293abf409e37
+
+Package: openssh-sftp-server
+Version: 9.7p1-1
+Architecture: iphoneos-arm
+Maintainer: Nick Chan <towinchenmi@gmail.com>
+Depends: libiosexec1 (>= 1.3.1), libssl3, openssh-client (= 9.7p1-1), libcrypt2, libmd0
+Conflicts: openssh (<< 1:0)
+Replaces: openssh (<< 1:0)
+Section: Networking
+Priority: important
+Description: secure shell (SSH) sftp server module, for SFTP access from remote machines
+Installed-Size: 160
+Filename: ./debs/openssh-sftp-server_9.7p1-1.deb
+Size: 40566
+MD5sum: 0d0006bcf80b756d5323264af5bb4b41
+SHA256: b7833e70061078087998ffc86ef91a922a956d1d341bdc2718c23f58c341091f
+
+Package: gzip
+Version: 1.13
+Architecture: iphoneos-arm
+Maintainer: Nick Chan <towinchenmi@gmail.com>
+Section: Archiving
+Priority: standard
+Multi-Arch: foreign
+Homepage: http://www.gzip.org/
+Description: GNU compression utilities
+ This package provides the standard GNU file compression utilities, which
+ are also the default compression tools for Debian.  They typically operate
+ on files with names ending in '.gz', but can also decompress files ending
+ in '.Z' created with 'compress'.
+Depends: libiosexec1 (>= 1.3.1)
+Installed-Size: 324
+Filename: ./debs/gzip_1.13.deb
+Size: 113458
+MD5sum: 97e13ab919aa6b4d9a79b22cdf5e0c1e
+SHA256: a97d82672f26ac5acd3d832fe6f446c974d02630948bb0638cf1f9114696e253
+
+Package: ellekit
+Name: ElleKit
+Version: 1.2
+Architecture: iphoneos-arm
+Maintainer: Dhinak G <dhinak@dhinak.net>
+Conflicts: com.ex.substitute, org.coolstar.libhooker, science.xnu.substitute, mobilesubstrate, com.saurik.substrate.safemode
+Replaces: com.ex.libsubstitute, org.coolstar.libhooker, mobilesubstrate
+Provides: mobilesubstrate (= 99), org.coolstar.libhooker (= 1.6.9)
+Author: ElleKit Team
+Section: Tweak Injection
+Priority: optional
+Icon: https://ellekit.space/logos/logo.png
+Description: ElleKit tweak injection libraries and loader
+Filename: ./debs/ellekit_1.2.deb
+Size: 330208
+MD5sum: 4e171bcc1cf53e997ae54a335bd41ed0
+SHA256: 3ae1e48245c947fb4f6011a89ecf9d19c89832dda76c5af0350c95d2f123ef93
+
+Package: preferenceloader
+Name: PreferenceLoader
+Version: 2.2.8
+Architecture: iphoneos-arm
+Description: load preferences in style
+Maintainer: Dhinak G <dhinak@dhinak.net>
+Author: Dhinak G <dhinak@dhinak.net>
+Depends: mobilesubstrate
+Section: System
+Installed-Size: 428
+Filename: ./debs/preferenceloader_2.2.8.deb
+Size: 25190
+MD5sum: eff36134e92b5439ac3c3dd363cd4bb3
+SHA256: d0cc4e4b9651053465bd480e1e4fa314835abf15bc07e48d0d580e2b12801c87
+
+Package: applist
+Name: AppList
+Version: 1.5.16-palera1n1
+Architecture: iphoneos-arm
+Description: Allow extensions to read the list of installed apps
+Maintainer: Ryan Petrich <rpetrich@gmail.com>
+Author: Ryan Petrich <rpetrich@gmail.com>
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 3.0), com.rpetrich.rocketbootstrap (>= 1.0.7~beta3) | firmware (<< 7.0)
+Conflicts: com.a3tweaks.polus (<< 2.0.7)
+Section: System
+Depiction: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=AppListDp
+Website: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=AppListDp
+Dev: rpetrich
+Installed-Size: 780
+Filename: ./debs/applist_1.5.16-palera1n1.deb
+Size: 105400
+MD5sum: af88067deb4da0b53cbe308ae2478ea5
+SHA256: c7f5aac3baea94709eb8bcd825790b37e9bd6124ba2c4d0ff501d6d5bb0904b8
+
 Package: io.github.2winios.aio.base
 Name: AIO 1 - Nen tang
-Version: 1.0.0
+Version: 1.0.1
 Architecture: iphoneos-arm
 Section: AIO
 Maintainer: 2winios <2winios@users.noreply.github.com>
 Author: 2winios <2winios@users.noreply.github.com>
 Depends: ldid, openssh, ellekit, gzip, sudo
 Description: Cai du bo theo dung thu tu. Chi can chon goi 'AIO - Cai tat ca'.
-Filename: ./debs/io.github.2winios.aio.base_1.0.0.deb
+Filename: ./debs/io.github.2winios.aio.base_1.0.1.deb
 Size: 564
-MD5sum: cbff89809521703e14e3c4d60cee8d81
-SHA256: 41b24c3f5c858fe635154b22ad2e488f3386e2682e5fba6170b09667c391f6d9
+MD5sum: 6c73bf92bf4c374014c1607cdfee8bbf
+SHA256: 43c689c439369c5dcdbbd427be0b6f840ac2e1f191ff00dd60ce03d7a0807e78
 
 Package: io.github.2winios.aio.libs
 Name: AIO 2 - Thu vien
-Version: 1.0.0
+Version: 1.0.1
 Architecture: iphoneos-arm
 Section: AIO
 Maintainer: 2winios <2winios@users.noreply.github.com>
 Author: 2winios <2winios@users.noreply.github.com>
-Depends: io.github.2winios.aio.base, preferenceloader, applist, com.rpetrich.rocketbootstrap, com.opa334.altlist, com.opa334.libsandy, me.jjolano.fmwk.modulous, me.jjolano.fmwk.rootbridge, me.jjolano.fmwk.hookkit, me.jjolano.hkmodule.substrate, gettext-localizations, ws.hbang.common, ch.ringwald.hidsupport
+Depends: io.github.2winios.aio.base (>= 1.0.1), preferenceloader, applist, com.rpetrich.rocketbootstrap, com.opa334.altlist, com.opa334.libsandy, me.jjolano.fmwk.modulous, me.jjolano.fmwk.rootbridge, me.jjolano.fmwk.hookkit, me.jjolano.hkmodule.substrate, gettext-localizations, ws.hbang.common, ch.ringwald.hidsupport
 Description: Cai du bo theo dung thu tu. Chi can chon goi 'AIO - Cai tat ca'.
-Filename: ./debs/io.github.2winios.aio.libs_1.0.0.deb
-Size: 692
-MD5sum: 1a69d07be7e2a8fb9ddef099034cf4e6
-SHA256: 78a459e99dc0729634c49e41a1adeff2b521306317a3042edfbf31fbbc5a981f
+Filename: ./debs/io.github.2winios.aio.libs_1.0.1.deb
+Size: 702
+MD5sum: 785b69ad81f1efc2df5321912d8d623d
+SHA256: a4a65c5960072a4bdb535f72c313fe96e469e175e2e06a4d1b24c76c68f9c42a
 
 Package: io.github.2winios.aio.tools
 Name: AIO 3 - Cong cu
-Version: 1.0.0
+Version: 1.0.1
 Architecture: iphoneos-arm
 Section: AIO
 Maintainer: 2winios <2winios@users.noreply.github.com>
 Author: 2winios <2winios@users.noreply.github.com>
-Depends: io.github.2winios.aio.libs, curl, me.jjolano.shadow, ws.hbang.newterm3, com.rbt.useragentchanger, com.helio.mousesupport, com.helio.heliogetip, com.helio.helioinstallipa, com.yourcompany.heliofakemap, com.helio.heliosearch, com.helioapple.heliokeychain
+Depends: io.github.2winios.aio.libs (>= 1.0.1), me.jjolano.shadow, ws.hbang.newterm3, com.rbt.useragentchanger, com.helio.mousesupport, com.helio.heliogetip, com.helio.helioinstallipa, com.yourcompany.heliofakemap, com.helio.heliosearch, com.helioapple.heliokeychain
 Description: Cai du bo theo dung thu tu. Chi can chon goi 'AIO - Cai tat ca'.
-Filename: ./debs/io.github.2winios.aio.tools_1.0.0.deb
-Size: 658
-MD5sum: 0497e7bcd2631e6e9ad1730ec4421eea
-SHA256: aa774d4ed2c95c35b3754e14110b9862cb1c39edb00738f4ed9b935bd6716877
+Filename: ./debs/io.github.2winios.aio.tools_1.0.1.deb
+Size: 662
+MD5sum: a828c9f37286f81a287464d985d21b85
+SHA256: 66cc42888447b040896ce4fd0eecfb87f30b9d7915e722dbeb87848cb19fa1c3
 
 Package: io.github.2winios.aio.all
 Name: AIO - Cai tat ca
-Version: 1.0.0
+Version: 1.0.1
 Architecture: iphoneos-arm
 Section: AIO
 Maintainer: 2winios <2winios@users.noreply.github.com>
 Author: 2winios <2winios@users.noreply.github.com>
-Depends: io.github.2winios.aio.tools, com.helio.helioapple
+Depends: io.github.2winios.aio.tools (>= 1.0.1), com.helio.helioapple
 Description: Cai du bo theo dung thu tu. Chi can chon goi 'AIO - Cai tat ca'.
-Filename: ./debs/io.github.2winios.aio.all_1.0.0.deb
-Size: 546
-MD5sum: 55822c691b65610a8cfcb33a9676fb17
-SHA256: 20a6a933d4cd7c8226d4a0c1cb8b1bd7dbec3e86422f10aa8cd0a3af54b901dc
+Filename: ./debs/io.github.2winios.aio.all_1.0.1.deb
+Size: 558
+MD5sum: 92b4e90a7f57967d544a3505c406c241
+SHA256: a8c6fe6408645f1576b7a813b7aa4a88c52db7e774a97510c299fc7ab5b301c7

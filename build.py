@@ -5,7 +5,7 @@ Order is enforced through dependencies: every mirrored package depends on the
 meta package of the previous stage, so apt must configure that stage first.
 Only control data is rewritten; each package's data archive is kept as is.
 """
-import bz2, gzip, hashlib, io, json, lzma, re, subprocess, sys, tarfile, time
+import bz2, gzip, hashlib, io, json, lzma, re, subprocess, sys, tarfile, tempfile, time
 import urllib.parse, urllib.request
 from pathlib import Path
 
@@ -83,6 +83,12 @@ def ar_write(members):
 
 def control_files(raw):
     name, body = next(m for m in ar_read(raw) if m[0].startswith("control.tar"))
+    if name.endswith(".zst"):  # not supported by tarfile before Python 3.14
+        with tempfile.NamedTemporaryFile(suffix=".deb") as f:
+            f.write(raw)
+            f.flush()
+            body = subprocess.run(["dpkg-deb", "--ctrl-tarfile", f.name],
+                                  check=True, capture_output=True).stdout
     with tarfile.open(fileobj=io.BytesIO(body), mode="r:*") as t:
         return {Path(m.name).name: t.extractfile(m).read() for m in t if m.isfile()}
 
@@ -129,7 +135,8 @@ def meta(cfg, i):
     st = cfg["stages"][i]
     deps = st["system"] + st["mirror"]
     if i:
-        deps = [f"{cfg['prefix']}.{cfg['stages'][i - 1]['id']}"] + deps
+        # Versioned, so upgrading the top package alone pulls every stage along.
+        deps = [f"{cfg['prefix']}.{cfg['stages'][i - 1]['id']} (>= {cfg['meta_version']})"] + deps
     ctl = {
         "Package": f"{cfg['prefix']}.{st['id']}", "Name": st["name"],
         "Version": cfg["meta_version"], "Architecture": ARCH,
@@ -150,10 +157,79 @@ def best_upstream(indexes, name):
     best = None
     for base, stanzas in indexes:
         for s in stanzas:
-            if s["Package"] == name and "Filename" in s and (
+            if s["Package"] == name and "Filename" in s and s.get("Architecture", ARCH) in (ARCH, "all") and (
                     best is None or newer(s["Version"], best[1]["Version"])):
                 best = (base, s)
     return best
+
+
+def dep_groups(ctl):
+    """Yield each dependency as the list of its alternative package names."""
+    for field in ("Pre-Depends", "Depends"):
+        for group in ctl.get(field, "").split(","):
+            names = [a.split("(")[0].strip() for a in group.split("|") if a.strip()]
+            if names:
+                yield names
+
+
+def unresolved(stanzas, bootstrap):
+    """Dependencies neither in this repo nor in the jailbreak bootstrap.
+
+    Zebra does not read the default palera1n sources, so the repo must be
+    self-contained.
+    """
+    have = set(bootstrap)
+    for s in stanzas:
+        have.add(s["Package"])
+        have.update(p.split("(")[0].strip() for p in s.get("Provides", "").split(","))
+    return [f"{s['Package']} needs {' | '.join(g)}" for s in stanzas
+            for g in dep_groups(s) if not have.intersection(g)]
+
+
+def digest(s):
+    return s.get("SHA256") or s.get("MD5sum") or s.get("MD5Sum")
+
+
+def sync_vendor(cfg, state, warn):
+    """Copy default-source packages unmodified, one source at a time.
+
+    A source is updated completely or not at all, because packages such as
+    openssh-* require exactly matching versions of each other.
+    """
+    for v in cfg.get("vendor", []):
+        try:
+            idx = [(v["base"], list(parse(fetch(v["index"]).decode("utf-8", "replace"))))]
+            new = {}
+            for name in v["packages"]:
+                found = best_upstream(idx, name)
+                if not found:
+                    raise ValueError(f"{name} not in index")
+                s, old = found[1], state.get(name)
+                if old and newer(old["version"], s["Version"]):
+                    raise ValueError(f"{name} went back to {s['Version']}")
+                if old and old["version"] == s["Version"] and (OUT / old["file"]).exists():
+                    continue
+                url = urllib.parse.urljoin(v["base"], s["Filename"])
+                if not url.startswith(v["base"]):
+                    raise ValueError(f"file outside source: {url}")
+                raw, want = fetch(url), digest(s)
+                algo = {64: hashlib.sha256, 32: hashlib.md5}.get(len(want or ""))
+                if not algo or algo(raw).hexdigest() != want:
+                    raise ValueError(f"{name} checksum mismatch")
+                missing = unresolved([s], cfg["bootstrap"] + [p for x in cfg["vendor"] for p in x["packages"]]
+                                     + [p for st in cfg["stages"] for p in st["mirror"]] + ["mobilesubstrate"])
+                if missing:
+                    raise ValueError(f"new dependency, add it to packages.json: {missing}")
+                safe = re.sub(r"[^A-Za-z0-9.+~-]", "_", s["Version"])
+                new[name] = (f"debs/{name}_{safe}.deb", raw, s["Version"], want)
+        except Exception as e:
+            warn(f"{v['index']}: {e}, keeping previous copies")
+            continue
+        for name, (file, raw, version, want) in new.items():
+            (OUT / file).write_bytes(raw)
+            print(f"{name}: {state[name]['version'] if name in state else 'new'} -> {version}")
+            state[name] = {"version": version, "file": file, "index_md5": want,
+                           "upstream_sha256": hashlib.sha256(raw).hexdigest()}
 
 
 def sync(cfg, state, warn):
@@ -213,6 +289,7 @@ def sync(cfg, state, warn):
 
 def index(cfg, state):
     wanted = [n for st in cfg["stages"] for n in st["mirror"]]
+    wanted += [n for v in cfg.get("vendor", []) for n in v["packages"]]
     missing = [n for n in wanted if n not in state]
     if missing:
         sys.exit(f"missing packages, refusing to publish: {missing}")
@@ -227,7 +304,7 @@ def index(cfg, state):
     for p in (OUT / "debs").glob("*.deb"):
         if f"debs/{p.name}" not in files:
             p.unlink()
-    stanzas = []
+    stanzas, ctls = [], []
     for file in files:
         raw = (OUT / file).read_bytes()
         ctl = next(parse(control_files(raw)["control"].decode("utf-8", "replace")))
@@ -235,6 +312,9 @@ def index(cfg, state):
                     "MD5sum": hashlib.md5(raw).hexdigest(),
                     "SHA256": hashlib.sha256(raw).hexdigest()})
         stanzas.append(fmt(ctl))
+        ctls.append(ctl)
+    for m in unresolved(ctls, cfg.get("bootstrap", [])):
+        print(f"::warning::Zebra cannot resolve: {m}")
     text = "\n".join(stanzas).encode()
     variants = {"Packages": text, "Packages.gz": gzip.compress(text, mtime=0),
                 "Packages.bz2": bz2.compress(text), "Packages.xz": lzma.compress(text)}
@@ -258,7 +338,9 @@ def main():
     cfg = json.loads((ROOT / "packages.json").read_text())
     (OUT / "debs").mkdir(parents=True, exist_ok=True)
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    sync(cfg, state, lambda m: print(f"::warning::{m}"))
+    warn = lambda m: print(f"::warning::{m}")
+    sync_vendor(cfg, state, warn)
+    sync(cfg, state, warn)
     index(cfg, state)
     STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
 

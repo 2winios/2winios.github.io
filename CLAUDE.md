@@ -1,7 +1,7 @@
 # AIO: source APT cá nhân cho iPhone palera1n rootful
 
 Source: https://2winios.github.io/ (repo `2winios/2winios.github.io`, public). Người dùng cài một gói
-`io.github.2winios.aio.all` trong Sileo là có đủ bộ. Trả lời người dùng bằng tiếng Việt.
+`io.github.2winios.aio.all` trong Sileo hoặc Zebra là có đủ bộ. **Phải chạy được trên cả hai.** Trả lời người dùng bằng tiếng Việt.
 
 ## Cấu trúc
 
@@ -22,6 +22,8 @@ python3 build.py                   # chạy lần 2 không được tạo thay �
 python3 tests/simulate.py DATA_DIR --fresh     # máy mới
 python3 tests/simulate.py DATA_DIR             # máy đang dùng
 python3 tests/simulate.py DATA_DIR --upgrade
+python3 tests/simulate.py DATA_DIR --fresh --zebra
+python3 tests/zebra_resolver.py DATA_DIR/Library/dpkg/status --fresh [Packages của source khác]
 git push && gh run watch           # rồi kiểm tra link thật
 ```
 
@@ -50,10 +52,16 @@ thì các .deb cũ còn không được build lại. Bớt gói khỏi bộ khô
 
 - Thứ tự tầng: `base` → `libs` → `tools` → `all`. Gói mirror phụ thuộc vào gói gộp của tầng
   trước; tầng `libs` dùng `Pre-Depends` để nền tảng xong trước khi giải nén tweak.
-- `mirror` là gói lấy từ source gốc. `system` là gói có sẵn ở source mặc định của palera1n
-  (Procursus, palera.in, ellekit.space), không mirror lại.
-- **Không để `curl` ở tầng `base`.** `libcurl4` của Procursus tự phụ thuộc chính nó, apt sẽ dừng với
-  `MaxLoopCount` khi vòng lặp đó nằm trong chuỗi `Pre-Depends`.
+- **Source phải tự chứa đủ.** Sileo đọc cả source mặc định của palera1n, nhưng Zebra chỉ đọc danh sách
+  source riêng của nó. Thiếu một phụ thuộc là Zebra báo "issue that cannot be resolved".
+  Mọi phụ thuộc phải nằm trong `docs/Packages` hoặc trong `bootstrap`; `test_build.py` kiểm tra điều này.
+- Các nhóm trong `packages.json`: `mirror` là gói từ cocobai, có sửa control. `vendor` là gói từ Procursus,
+  ellekit.space, palera.in, **chép nguyên bản** và cập nhật cả nhóm cùng lúc. `system` là các gói
+  không sửa mà tầng đó cần (có trong `vendor` hoặc `bootstrap`). `bootstrap` là gói palera1n cài sẵn.
+- Gói gộp luôn để gói gộp tầng trước ở **đầu** `Depends`: Zebra duyệt theo thứ tự, ElleKit phải vào
+  hàng đợi trước các gói cần `mobilesubstrate`.
+- **Không thêm `curl`.** `libcurl4` của Procursus tự phụ thuộc chính nó, từng làm apt dừng với
+  `MaxLoopCount`. Source gốc khai báo cần `curl` nhưng không gói nào gọi nó.
 - **`com.helio.helioapple` phải ở tầng cuối.** Script gốc kill SpringBoard giữa lúc cài;
   `repack()` thay lệnh đó bằng `finish:restart`. Khi có bản mới, xem lại script có cách kill khác không.
 - Không thêm Substrate, Substitute, libhooker, safemode (có trong source `ng`): xung đột với ElleKit.

@@ -1,4 +1,10 @@
 {
+ "applist": {
+  "file": "debs/applist_1.5.16-palera1n1.deb",
+  "index_md5": "c7f5aac3baea94709eb8bcd825790b37e9bd6124ba2c4d0ff501d6d5bb0904b8",
+  "upstream_sha256": "c7f5aac3baea94709eb8bcd825790b37e9bd6124ba2c4d0ff501d6d5bb0904b8",
+  "version": "1.5.16-palera1n1"
+ },
  "ch.ringwald.hidsupport": {
   "file": "debs/ch.ringwald.hidsupport_1.4.6+aio1_s1.deb",
   "index_md5": "e9dbb4d93e3bc1e271e6497ae1e084c4",
@@ -71,11 +77,35 @@
   "upstream_sha256": "a766837ca9eaf21e97299f4bd2d2f8a2f924d6f04e3027d97093c1ea0b5242b6",
   "version": "0.1.5"
  },
+ "ellekit": {
+  "file": "debs/ellekit_1.2.deb",
+  "index_md5": "3ae1e48245c947fb4f6011a89ecf9d19c89832dda76c5af0350c95d2f123ef93",
+  "upstream_sha256": "3ae1e48245c947fb4f6011a89ecf9d19c89832dda76c5af0350c95d2f123ef93",
+  "version": "1.2"
+ },
  "gettext-localizations": {
   "file": "debs/gettext-localizations_2020.10.07+aio1_s1.deb",
   "index_md5": "82eb0702e065925c6fc7b395478482b7",
   "upstream_sha256": "a96ea380a12fca6aaedb659b3b1d9c277ca5cb4b86a69f0ae368635f6c714873",
   "version": "2020.10.07"
+ },
+ "gzip": {
+  "file": "debs/gzip_1.13.deb",
+  "index_md5": "a97d82672f26ac5acd3d832fe6f446c974d02630948bb0638cf1f9114696e253",
+  "upstream_sha256": "a97d82672f26ac5acd3d832fe6f446c974d02630948bb0638cf1f9114696e253",
+  "version": "1.13"
+ },
+ "ldid": {
+  "file": "debs/ldid_2.1.5-procursus7.deb",
+  "index_md5": "0ff838697e2916333a48676346aaa5563c95bac809db807ec416cb7393c7761f",
+  "upstream_sha256": "0ff838697e2916333a48676346aaa5563c95bac809db807ec416cb7393c7761f",
+  "version": "2.1.5-procursus7"
+ },
+ "libplist3": {
+  "file": "debs/libplist3_2.2.0+git20230130.4b50a5a.deb",
+  "index_md5": "6261ff956a1a5944760bc42f6039bce8b55dae2af5722c24a1447d09544f668f",
+  "upstream_sha256": "6261ff956a1a5944760bc42f6039bce8b55dae2af5722c24a1447d09544f668f",
+  "version": "2.2.0+git20230130.4b50a5a"
  },
  "me.jjolano.fmwk.hookkit": {
   "file": "debs/me.jjolano.fmwk.hookkit_1.0.15+aio1_s1.deb",
@@ -106,6 +136,36 @@
   "index_md5": "da1eda6cf3d552a35fb0fa8a8d0c967a",
   "upstream_sha256": "de99e1d911a7bfb1b1f010d7b4a741fa4c683f01452181afce915c41e98e4ec1",
   "version": "3.8.1"
+ },
+ "openssh": {
+  "file": "debs/openssh_1_0.deb",
+  "index_md5": "6ffd856742f0fdffb69adca80a739178a0918388a535645eb3824769ed223ce2",
+  "upstream_sha256": "6ffd856742f0fdffb69adca80a739178a0918388a535645eb3824769ed223ce2",
+  "version": "1:0"
+ },
+ "openssh-client": {
+  "file": "debs/openssh-client_9.7p1-1.deb",
+  "index_md5": "3016e8af7402f58ea7c6fd4062bf47ef6eb82300e3a8d507a488f9b6cc670a7e",
+  "upstream_sha256": "3016e8af7402f58ea7c6fd4062bf47ef6eb82300e3a8d507a488f9b6cc670a7e",
+  "version": "9.7p1-1"
+ },
+ "openssh-server": {
+  "file": "debs/openssh-server_9.7p1-1.deb",
+  "index_md5": "de8134027534736b124a2661ae3cd3e93a6d6410ad63eed8c2fa293abf409e37",
+  "upstream_sha256": "de8134027534736b124a2661ae3cd3e93a6d6410ad63eed8c2fa293abf409e37",
+  "version": "9.7p1-1"
+ },
+ "openssh-sftp-server": {
+  "file": "debs/openssh-sftp-server_9.7p1-1.deb",
+  "index_md5": "b7833e70061078087998ffc86ef91a922a956d1d341bdc2718c23f58c341091f",
+  "upstream_sha256": "b7833e70061078087998ffc86ef91a922a956d1d341bdc2718c23f58c341091f",
+  "version": "9.7p1-1"
+ },
+ "preferenceloader": {
+  "file": "debs/preferenceloader_2.2.8.deb",
+  "index_md5": "d0cc4e4b9651053465bd480e1e4fa314835abf15bc07e48d0d580e2b12801c87",
+  "upstream_sha256": "d0cc4e4b9651053465bd480e1e4fa314835abf15bc07e48d0d580e2b12801c87",
+  "version": "2.2.8"
  },
  "ws.hbang.common": {
   "file": "debs/ws.hbang.common_1.17.1+aio1_s1.deb",
