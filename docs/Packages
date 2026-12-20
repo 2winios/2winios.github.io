@@ -9,11 +9,11 @@ Author: Ryan Petrich <rpetrich+rocketbootstrap@gmail.com>
 Section: Tweaks
 Dev: rpetrich
 Tag: purpose::extension, role::developer
-Pre-Depends: io.github.ohmygodvt95.aio.base
+Pre-Depends: io.github.2winios.aio.base
 Filename: ./debs/com.rpetrich.rocketbootstrap_1.1.0~libhooker2+aio1_s1.deb
-Size: 10364
-MD5sum: c15bb3a6127d55182837ab93a612c8e9
-SHA256: 37090d9c532fc64d8bf59d923c091e6fdf0dd57addffabebdead0afddc3bb258
+Size: 10358
+MD5sum: 89b143daa517e4a7a222fe26e8cb3ede
+SHA256: 001202c5afbd2aa961f10626aba6af277c6c75d2d7aecbe77b9d8282d3f6ce96
 
 Package: com.opa334.altlist
 Name: AltList
@@ -30,11 +30,11 @@ Homepage: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=altlistDp
 Sponsor: thebigboss.org <http://thebigboss.org>
 Dev: opa334
 Tag: purpose::library
-Pre-Depends: io.github.ohmygodvt95.aio.base
+Pre-Depends: io.github.2winios.aio.base
 Filename: ./debs/com.opa334.altlist_1.0.11+aio1_s1.deb
-Size: 47216
-MD5sum: f131bbe82829be56cc98bde0ca47cbda
-SHA256: ca3b7084a2448f9107752f2fc1c75b5ff28a0b783e9fa5bfc6294bfa6576a0ff
+Size: 47212
+MD5sum: 8d49c45a4ed608947955086db6a32093
+SHA256: d3df634a128a650a4f0f3360222c4b179b34a17e009418d64c24d8bbf82c6a95
 
 Package: com.opa334.libsandy
 Name: libSandy
@@ -52,11 +52,11 @@ Homepage: http://moreinfo.thebigboss.org/moreinfo/depiction.php?file=libsandyDp
 Sponsor: thebigboss.org <http://thebigboss.org>
 Dev: opa334
 Tag: purpose::extension, role::developer
-Pre-Depends: io.github.ohmygodvt95.aio.base
+Pre-Depends: io.github.2winios.aio.base
 Filename: ./debs/com.opa334.libsandy_1.1.4+aio1_s1.deb
-Size: 20670
-MD5sum: 9b4cdec5c03142720821f475df1f5667
-SHA256: 321482eab6b8a1b7df11979a0ac7d3a654f72c1feb00a5757efccc1ef287cb15
+Size: 20664
+MD5sum: 3206397f62b5cc5feef7d802ac337ba2
+SHA256: eb01a059d07437521d3c5847fc930fede7f781076aa8dc5c9122cbe3bf5acf57
 
 Package: me.jjolano.fmwk.modulous
 Name: Modulous Framework
@@ -69,11 +69,11 @@ Author: jjolano
 Section: Development
 Tag: role::developer
 Installed-Size: 280
-Pre-Depends: io.github.ohmygodvt95.aio.base
+Pre-Depends: io.github.2winios.aio.base
 Filename: ./debs/me.jjolano.fmwk.modulous_1.0.8+aio1_s1.deb
-Size: 10176
-MD5sum: e48eeac0bf2c1399914194187c0d5214
-SHA256: ea28651bb9aeb267072316de366405164c56ba3b3203bbc5e4154ce1e327a0bd
+Size: 10172
+MD5sum: e561979587788af0c665c2ed819747c1
+SHA256: 3409bb63b7add86168a48f676f5f05bf05992c517d18b959b5c4d18317aaeb16
 
 Package: me.jjolano.fmwk.rootbridge
 Name: RootBridge Framework
@@ -86,11 +86,11 @@ Author: jjolano
 Section: Development
 Tag: role::developer
 Installed-Size: 280
-Pre-Depends: io.github.ohmygodvt95.aio.base
+Pre-Depends: io.github.2winios.aio.base
 Filename: ./debs/me.jjolano.fmwk.rootbridge_1.0.1+aio1_s1.deb
-Size: 5962
-MD5sum: 2d34269c4e12133e8b9092b74bd5521f
-SHA256: ce5c07770cfc00dd2b762dd1e19cd9547ec167cd6cc218321447756881ff1dcf
+Size: 5958
+MD5sum: 4400b3cc81333955ac19c50b7fe774b4
+SHA256: 0e7561e964543dd62ae5ddf556a14c12f7554396df1ea3275ca27fed07be2eb2
 
 Package: me.jjolano.fmwk.hookkit
 Name: HookKit Framework
@@ -103,17 +103,17 @@ Author: jjolano
 Section: Development
 Tag: role::developer
 Installed-Size: 284
-Pre-Depends: io.github.ohmygodvt95.aio.base
+Pre-Depends: io.github.2winios.aio.base
 Filename: ./debs/me.jjolano.fmwk.hookkit_1.0.15+aio1_s1.deb
-Size: 24468
-MD5sum: 2de9fdbf939343ce177162cb1378753a
-SHA256: 67b38b3aaefe6fd98acd0241de681b188a382412d5a99532d894555e542ab9d3
+Size: 24464
+MD5sum: 7682c02ca8a4850af48b53aad96b360a
+SHA256: 6a2810aea02df6222cf6f092cd50387d2d5733594c75f113553b6fa102197dc5
 
 Package: me.jjolano.hkmodule.substrate
 Name: HookKit Module (Cydia Substrate)
 Version: 1.0.8+aio1
 Architecture: iphoneos-arm
-Pre-Depends: me.jjolano.fmwk.hookkit, io.github.ohmygodvt95.aio.base
+Pre-Depends: me.jjolano.fmwk.hookkit, io.github.2winios.aio.base
 Depends: mobilesubstrate
 Description: This module provides the Cydia Substrate API for HookKit Framework.
 Maintainer: jjolano
@@ -121,9 +121,9 @@ Author: jjolano
 Section: HookKit (Modules)
 Installed-Size: 284
 Filename: ./debs/me.jjolano.hkmodule.substrate_1.0.8+aio1_s1.deb
-Size: 5824
-MD5sum: 1d4cb86ff69959acfe94b739e5005731
-SHA256: 3ab7c6f556e47844a0a14ba9c0a6a7f56505e05d04fb0626dd1b11bbf5f20407
+Size: 5820
+MD5sum: 59df56e2268bc58ee859c17f95b0887a
+SHA256: 3dd1f2f1cc6dd4f4f994802208e2cc28a5d4ed5cb75f884ae5c8ddf3efee75c7
 
 Package: gettext-localizations
 Version: 2020.10.07+aio1
@@ -137,11 +137,11 @@ Provides: com.linusyang.localeutf8 (= 99.9)
 Depends: libintl8 (>= 0.20.0)
 Conflicts: com.linusyang.localeutf8
 Description: Locale files necessary for command line tool translation.
-Pre-Depends: io.github.ohmygodvt95.aio.base
+Pre-Depends: io.github.2winios.aio.base
 Filename: ./debs/gettext-localizations_2020.10.07+aio1_s1.deb
-Size: 103104
-MD5sum: fe1dec19801623614f40443a0fca6f35
-SHA256: 2b7963c0df556efc2a2165c539ad9483f78ef77d244db8a922e266a6cf5499c1
+Size: 103102
+MD5sum: 0a7dbd2b6b29cdfcafc26ae29d9a92ab
+SHA256: a377cfc11199d9e9b22f4ca38eea4342a06b4f510b96d67cddfc0d4efe3bccd7
 
 Package: ws.hbang.common
 Name: Cephei Tweak Support
@@ -158,11 +158,11 @@ Depiction: https://chariz.com/get/cephei
 Support: https://hashbang.productions/support/
 Tag: role::developer, compatible_min::ios5.0
 Dev: hbang
-Pre-Depends: io.github.ohmygodvt95.aio.base
+Pre-Depends: io.github.2winios.aio.base
 Filename: ./debs/ws.hbang.common_1.17.1+aio1_s1.deb
-Size: 338124
-MD5sum: 71062a4abe1e9da54ab63081a5301b61
-SHA256: 180639cc366e6e7fe1a6a561182650b947636752061cd2b2959820b4855be96c
+Size: 338118
+MD5sum: ace7147e89cdebd45e4c2a4e0ceb5622
+SHA256: 381f00da7c9a4704231728067a00eec9b978dbd5bd9747e2461b8eb87b480240
 
 Package: ch.ringwald.hidsupport
 Name: hid-support
@@ -175,18 +175,18 @@ Author: SonNT2
 Section: Tweaks
 Tag: role::developer
 Installed-Size: 492
-Pre-Depends: io.github.ohmygodvt95.aio.base
+Pre-Depends: io.github.2winios.aio.base
 Filename: ./debs/ch.ringwald.hidsupport_1.4.6+aio1_s1.deb
-Size: 19162
-MD5sum: 3aca7fa468117957c90a2481f91fcd6d
-SHA256: 0c67efa12f3fc9707e4c082225844944da6cce3ad36467a22ef669f26859cea2
+Size: 19156
+MD5sum: 76b203458e37e90b69c342c58d69aaf9
+SHA256: 6b8dc8dd2918844e69968843704a7a43c60d645a8c38ac7b73ed1fb896245ac0
 
 Package: me.jjolano.shadow
 Name: Shadow
 Version: 3.8.1+aio1
 Architecture: iphoneos-arm
 Pre-Depends: dpkg
-Depends: firmware (>= 8.0), com.opa334.altlist, com.opa334.libsandy, me.jjolano.fmwk.hookkit, me.jjolano.hkmodule.substrate, me.jjolano.fmwk.rootbridge, io.github.ohmygodvt95.aio.libs
+Depends: firmware (>= 8.0), com.opa334.altlist, com.opa334.libsandy, me.jjolano.fmwk.hookkit, me.jjolano.hkmodule.substrate, me.jjolano.fmwk.rootbridge, io.github.2winios.aio.libs
 Suggests: com.ps.injectionfoundation
 Recommends: mobilesubstrate, preferenceloader, me.jjolano.hkmodule.fishhook
 Provides: me.jjolano.shadow.beta
@@ -198,9 +198,9 @@ Author: jjolano
 Section: System
 Installed-Size: 1396
 Filename: ./debs/me.jjolano.shadow_3.8.1+aio1_s2.deb
-Size: 159178
-MD5sum: 5accb87eeca10ee063b1136881fd68c3
-SHA256: 6f3183c35693183b45247ee0c3da2a457b60a1ee62daf9dc233265a919b59981
+Size: 159176
+MD5sum: 84c182a081d92a4326906fec87528040
+SHA256: ea14cf577be129b2a13e01ec4825d25cd98095edc4b00ee9adf7f32ae6797377
 
 Package: ws.hbang.newterm3
 Name: NewTerm 3 Beta
@@ -210,7 +210,7 @@ Section: Terminal Support
 Maintainer: HASHBANG Productions <support@hbang.ws>
 Author: HASHBANG Productions <support@hbang.ws>
 Installed-Size: 14891
-Depends: firmware (>= 14.0), zsh | bash | fish, coreutils, ncurses, system-cmds, gettext-localizations, io.github.ohmygodvt95.aio.libs
+Depends: firmware (>= 14.0), zsh | bash | fish, coreutils, ncurses, system-cmds, gettext-localizations, io.github.2winios.aio.libs
 Conflicts: ws.hbang.newterm, ws.hbang.newterm2
 Replaces: ws.hbang.newterm, ws.hbang.newterm2
 Description: Powerful terminal app for iOS
@@ -219,9 +219,9 @@ Icon: https://img.chariz.cloud/icon/newterm-beta/icon@3x.png
 Depiction: https://chariz.com/get/newterm-beta
 Tag: compatible_min::ios14.0
 Filename: ./debs/ws.hbang.newterm3_3.0+aio1_s2.deb
-Size: 3836230
-MD5sum: 31ecc853537362e3eb8336748b6f65a1
-SHA256: be333d29b6e64b510dacfb62dd9eaf60b297ccaa697ae8d5b1c8674b7f7e223e
+Size: 3836226
+MD5sum: 5b701b6e4c062e4ff92091339d1f4732
+SHA256: 6154a8d2bbd30bd5f097004434c76b1465e23fbdd2aaa27f021660c821f82e27
 
 Package: com.rbt.useragentchanger
 Name: User Agent Changer
@@ -235,11 +235,11 @@ Description: Change your Browser's User Agent.
 Homepage: http://modmyi.com/info/useragentchanger.php
 Maintainer: poetic_folly <poetic_folly@modmyi.com>
 Sponsor: ModMyi.com <http://modmyi.com/forums/index.php?styleid=31>
-Depends: firmware (>= 6.0), mobilesubstrate, preferenceloader, applist, io.github.ohmygodvt95.aio.libs
+Depends: firmware (>= 6.0), mobilesubstrate, preferenceloader, applist, io.github.2winios.aio.libs
 Filename: ./debs/com.rbt.useragentchanger_1.1.10+aio1_s2.deb
-Size: 53426
-MD5sum: 2e79d436c97933baa53e6b1f5d60bcb3
-SHA256: aec2637ecb354a39321fc44ca51c3beee23b428976d9d21c085dad18275e4050
+Size: 53422
+MD5sum: bb8f01a8e9564a92b13f6ce1dde79b3a
+SHA256: e3ba47552814eb2bfa3186322bc1c3d3b265ea6ba0d1c4e95e1a1284dbbd2b8e
 
 Package: com.helio.mousesupport
 Name: HelioMouseSupport
@@ -248,19 +248,19 @@ Architecture: iphoneos-arm
 Description: Pointer and external input extension
 Maintainer: SonNT2
 Section: System
-Depends: firmware (>=3.0), com.rpetrich.rocketbootstrap (>= 1.0.2) | firmware (<< 7.0), preferenceloader (>= 2.2.2), io.github.ohmygodvt95.aio.libs
+Depends: firmware (>=3.0), com.rpetrich.rocketbootstrap (>= 1.0.2) | firmware (<< 7.0), preferenceloader (>= 2.2.2), io.github.2winios.aio.libs
 Tag: role::hacker
 Installed-Size: 120
 Filename: ./debs/com.helio.mousesupport_1.1.5+aio1_s2.deb
-Size: 18986
-MD5sum: a55f790274fcf6f4c91bec7cf724c06e
-SHA256: b57223b5bddee18153c99b55808f58f52450972b44f8c4ec4f0ea022733fe272
+Size: 18980
+MD5sum: 4749c9947f904966d017a991efcb1179
+SHA256: 17a7554232e2eea6710c1eee2b72d9a24fd269d197a597ea024e456aca3ad90d
 
 Package: com.helio.heliogetip
 Name: heliogetip
 Version: 0.0.2+aio1
 Architecture: iphoneos-arm
-Depends: firmware (>=8.0), io.github.ohmygodvt95.aio.libs
+Depends: firmware (>=8.0), io.github.2winios.aio.libs
 Description: beta version of helio apple > ios 13.5 checkrain
 Maintainer: heliogetip
 Author: heliogetip
@@ -269,8 +269,8 @@ Tag: role::hacker
 Installed-Size: 148
 Filename: ./debs/com.helio.heliogetip_0.0.2+aio1_s2.deb
 Size: 6062
-MD5sum: 845f53f248e59dfdd2b4d52326ad8d1f
-SHA256: 29f181e5f6503bf033841680b9ee24e5ce03148f7e0166723097279bffbdcb85
+MD5sum: f6b2575daa29cf8e3f10b9721071edcf
+SHA256: e56d2fe94511ae89c8c8f90c87022e1fba099cdb20458308b0ae81fec8003437
 
 Package: com.helio.helioinstallipa
 Name: IPA Installer Console
@@ -284,11 +284,11 @@ Tag: role::enduser, purpose::console
 Author: helioApple
 Installed-Size: 364
 Maintainer: Unknown <unknown@localhost>
-Depends: io.github.ohmygodvt95.aio.libs
+Depends: io.github.2winios.aio.libs
 Filename: ./debs/com.helio.helioinstallipa_3.4.2+aio1_s2.deb
-Size: 65604
-MD5sum: 53820b0b37a9ea546b49f083259a8238
-SHA256: f0a520a26ce1e60b7c01c87dcda204098299d61bf7a6eb87ce4bd8513144c940
+Size: 65600
+MD5sum: 8201e25c42fa6dca635c0860a4eade40
+SHA256: 2bc9221fefcdb53b9de76ecd8ab0cc768c485b10dfefa13d6a38b5970ed7bec2
 
 Package: com.yourcompany.heliofakemap
 Name: helioFakeMap
@@ -299,17 +299,17 @@ Maintainer: sonnt2
 Author: sonnt2
 Section: Tweaks
 Installed-Size: 204
-Depends: io.github.ohmygodvt95.aio.libs
+Depends: io.github.2winios.aio.libs
 Filename: ./debs/com.yourcompany.heliofakemap_0.1.5+aio1_s2.deb
-Size: 16898
-MD5sum: 74fff04872948c99c126d206d8d81845
-SHA256: e478781ac188f72ecffcda7dfb31c0996a689fa8f4835bc606f2477ec9dbdb78
+Size: 16894
+MD5sum: 7428c3b1a21499b0e0f3593b97bf37c6
+SHA256: 930ef0a4485162a6b4b88c01827d341ccaca52327789e31889db193cd88b283c
 
 Package: com.helio.heliosearch
 Name: heliosearch
 Version: 0.1.4+aio1
 Architecture: iphoneos-arm
-Depends: firmware (>=8.0),mobilesubstrate, io.github.ohmygodvt95.aio.libs
+Depends: firmware (>=8.0),mobilesubstrate, io.github.2winios.aio.libs
 Description: beta version of helio apple > ios 13.5 checkrain
 Maintainer: heliosearch
 Author: heliosearch
@@ -317,9 +317,9 @@ Section: System
 Tag: role::hacker
 Installed-Size: 17440
 Filename: ./debs/com.helio.heliosearch_0.1.4+aio1_s2.deb
-Size: 5011404
-MD5sum: 3b41561fb51fa3d4134f53bcaad5ba08
-SHA256: 50e841e111332bc728f1d3ce12849b569a33b7938f504aafc61f7b65c41d9589
+Size: 5011398
+MD5sum: 228cfd07956b9d2b6fb3dc01f50da264
+SHA256: 616a26726f6ce8c8d1cc82e87afc312e344aef7288f4d54e5d2b2f8eda59fb36
 
 Package: com.helioapple.heliokeychain
 Name: heliokeychain
@@ -331,17 +331,17 @@ Author: sonnt2
 Section: System
 Tag: role::hacker
 Installed-Size: 220
-Depends: io.github.ohmygodvt95.aio.libs
+Depends: io.github.2winios.aio.libs
 Filename: ./debs/com.helioapple.heliokeychain_0.0.7+aio1_s2.deb
-Size: 27526
-MD5sum: e8117a6eab8ae58b1fb6953aeb8ecd7f
-SHA256: fbab6ed797abfb10c2003e12c709ee7120680a97694111a5574fbedfd634cbb7
+Size: 27520
+MD5sum: b045f2fab4960f7fd7cf251aa2806b62
+SHA256: e9726f3c2d722554504010c9bb7591bf878c028c2011d94937ade80fd83db64d
 
 Package: com.helio.helioapple
 Name: HelioApple
 Version: 1.6.7.741+aio1
 Architecture: iphoneos-arm
-Depends: firmware (>=8.0), io.github.ohmygodvt95.aio.tools
+Depends: firmware (>=8.0), io.github.2winios.aio.tools
 Description: beta version of helio apple > ios 13.5 checkrain
 Maintainer: HelioApple
 Author: HelioApple
@@ -349,62 +349,62 @@ Section: System
 Tag: role::hacker
 Installed-Size: 3316
 Filename: ./debs/com.helio.helioapple_1.6.7.741+aio1_s3.deb
-Size: 574822
-MD5sum: 8fdc9ae97e6edfdab6f425220d609543
-SHA256: 4f9a641c6f133665dd9ec08312d4786cd3c8f8aa9182fb317d8483b816309c1f
+Size: 574820
+MD5sum: 9ba3f284486a79fb3dbe0a92cb2958d1
+SHA256: bf113f364079f49b0cceae3fdb4cceee639c43da1a2fb9f315b9e9e3c83ca3ef
 
-Package: io.github.ohmygodvt95.aio.base
+Package: io.github.2winios.aio.base
 Name: AIO 1 - Nen tang
 Version: 1.0.0
 Architecture: iphoneos-arm
 Section: AIO
-Maintainer: ohmygodvt95 <ohmygodvt95@users.noreply.github.com>
-Author: ohmygodvt95 <ohmygodvt95@users.noreply.github.com>
+Maintainer: 2winios <2winios@users.noreply.github.com>
+Author: 2winios <2winios@users.noreply.github.com>
 Depends: ldid, openssh, ellekit, gzip, sudo
 Description: Cai du bo theo dung thu tu. Chi can chon goi 'AIO - Cai tat ca'.
-Filename: ./debs/io.github.ohmygodvt95.aio.base_1.0.0.deb
-Size: 566
-MD5sum: 98e30358e677979a7755edf10e47ba2b
-SHA256: f53785296765654ad4f941ec36c9c8748369298b5efda24173a17bdd87ba7237
+Filename: ./debs/io.github.2winios.aio.base_1.0.0.deb
+Size: 564
+MD5sum: cbff89809521703e14e3c4d60cee8d81
+SHA256: 41b24c3f5c858fe635154b22ad2e488f3386e2682e5fba6170b09667c391f6d9
 
-Package: io.github.ohmygodvt95.aio.libs
+Package: io.github.2winios.aio.libs
 Name: AIO 2 - Thu vien
 Version: 1.0.0
 Architecture: iphoneos-arm
 Section: AIO
-Maintainer: ohmygodvt95 <ohmygodvt95@users.noreply.github.com>
-Author: ohmygodvt95 <ohmygodvt95@users.noreply.github.com>
-Depends: io.github.ohmygodvt95.aio.base, preferenceloader, applist, com.rpetrich.rocketbootstrap, com.opa334.altlist, com.opa334.libsandy, me.jjolano.fmwk.modulous, me.jjolano.fmwk.rootbridge, me.jjolano.fmwk.hookkit, me.jjolano.hkmodule.substrate, gettext-localizations, ws.hbang.common, ch.ringwald.hidsupport
+Maintainer: 2winios <2winios@users.noreply.github.com>
+Author: 2winios <2winios@users.noreply.github.com>
+Depends: io.github.2winios.aio.base, preferenceloader, applist, com.rpetrich.rocketbootstrap, com.opa334.altlist, com.opa334.libsandy, me.jjolano.fmwk.modulous, me.jjolano.fmwk.rootbridge, me.jjolano.fmwk.hookkit, me.jjolano.hkmodule.substrate, gettext-localizations, ws.hbang.common, ch.ringwald.hidsupport
 Description: Cai du bo theo dung thu tu. Chi can chon goi 'AIO - Cai tat ca'.
-Filename: ./debs/io.github.ohmygodvt95.aio.libs_1.0.0.deb
-Size: 698
-MD5sum: c5e3c3da3dcd25dbce5664e34f93d45c
-SHA256: a967a595fceee554a8647ec2ed06b9b1a1c9ca3287d92a6b312cb12632ecda7d
+Filename: ./debs/io.github.2winios.aio.libs_1.0.0.deb
+Size: 692
+MD5sum: 1a69d07be7e2a8fb9ddef099034cf4e6
+SHA256: 78a459e99dc0729634c49e41a1adeff2b521306317a3042edfbf31fbbc5a981f
 
-Package: io.github.ohmygodvt95.aio.tools
+Package: io.github.2winios.aio.tools
 Name: AIO 3 - Cong cu
 Version: 1.0.0
 Architecture: iphoneos-arm
 Section: AIO
-Maintainer: ohmygodvt95 <ohmygodvt95@users.noreply.github.com>
-Author: ohmygodvt95 <ohmygodvt95@users.noreply.github.com>
-Depends: io.github.ohmygodvt95.aio.libs, curl, me.jjolano.shadow, ws.hbang.newterm3, com.rbt.useragentchanger, com.helio.mousesupport, com.helio.heliogetip, com.helio.helioinstallipa, com.yourcompany.heliofakemap, com.helio.heliosearch, com.helioapple.heliokeychain
+Maintainer: 2winios <2winios@users.noreply.github.com>
+Author: 2winios <2winios@users.noreply.github.com>
+Depends: io.github.2winios.aio.libs, curl, me.jjolano.shadow, ws.hbang.newterm3, com.rbt.useragentchanger, com.helio.mousesupport, com.helio.heliogetip, com.helio.helioinstallipa, com.yourcompany.heliofakemap, com.helio.heliosearch, com.helioapple.heliokeychain
 Description: Cai du bo theo dung thu tu. Chi can chon goi 'AIO - Cai tat ca'.
-Filename: ./debs/io.github.ohmygodvt95.aio.tools_1.0.0.deb
-Size: 662
-MD5sum: 609d8d1753eb9ec832d2ecea0539ff84
-SHA256: f4a471b2884362936680c8e54184d3e9e5abb7a7213577ddd69ab689c8b1f395
+Filename: ./debs/io.github.2winios.aio.tools_1.0.0.deb
+Size: 658
+MD5sum: 0497e7bcd2631e6e9ad1730ec4421eea
+SHA256: aa774d4ed2c95c35b3754e14110b9862cb1c39edb00738f4ed9b935bd6716877
 
-Package: io.github.ohmygodvt95.aio.all
+Package: io.github.2winios.aio.all
 Name: AIO - Cai tat ca
 Version: 1.0.0
 Architecture: iphoneos-arm
 Section: AIO
-Maintainer: ohmygodvt95 <ohmygodvt95@users.noreply.github.com>
-Author: ohmygodvt95 <ohmygodvt95@users.noreply.github.com>
-Depends: io.github.ohmygodvt95.aio.tools, com.helio.helioapple
+Maintainer: 2winios <2winios@users.noreply.github.com>
+Author: 2winios <2winios@users.noreply.github.com>
+Depends: io.github.2winios.aio.tools, com.helio.helioapple
 Description: Cai du bo theo dung thu tu. Chi can chon goi 'AIO - Cai tat ca'.
-Filename: ./debs/io.github.ohmygodvt95.aio.all_1.0.0.deb
-Size: 554
-MD5sum: 5abf4f5fc9fad070afdc32cc2d0ce51c
-SHA256: 101e97bebe1cc54870345de486ac2718130e037ed6e15fa29d19bb92011a432d
+Filename: ./debs/io.github.2winios.aio.all_1.0.0.deb
+Size: 546
+MD5sum: 55822c691b65610a8cfcb33a9676fb17
+SHA256: 20a6a933d4cd7c8226d4a0c1cb8b1bd7dbec3e86422f10aa8cd0a3af54b901dc

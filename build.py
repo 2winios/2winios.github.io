@@ -238,7 +238,7 @@ def index(cfg, state):
     text = "\n".join(stanzas).encode()
     variants = {"Packages": text, "Packages.gz": gzip.compress(text, mtime=0),
                 "Packages.bz2": bz2.compress(text), "Packages.xz": lzma.compress(text)}
-    rel = ("Origin: ohmygodvt95 AIO\nLabel: ohmygodvt95 AIO\nSuite: stable\nVersion: 1.0\n"
+    rel = ("Origin: 2winios AIO\nLabel: 2winios AIO\nSuite: stable\nVersion: 1.0\n"
            f"Codename: ios\nArchitectures: {ARCH}\nComponents: main\n"
            "Description: Bo cai all-in-one ca nhan\n")
     for title, algo in (("MD5Sum", "md5"), ("SHA256", "sha256")):

@@ -1,6 +1,6 @@
 # AIO: source cá nhân cho palera1n rootful
 
-1. Sileo > Sources > thêm `https://ohmygodvt95.github.io/aio/`
+1. Sileo > Sources > thêm `https://2winios.github.io/aio/`
 2. Cài gói **AIO - Cai tat ca**.
 
 Dùng cho máy rootful (`iphoneos-arm`), với các source mặc định của palera1n
