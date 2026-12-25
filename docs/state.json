@@ -12,10 +12,10 @@
   "version": "1.4.6"
  },
  "com.helio.helioapple": {
-  "file": "debs/com.helio.helioapple_1.6.7.747+aio1_s3.deb",
-  "index_md5": "083fb549e76fbdb20e1f8bf798223c0e",
-  "upstream_sha256": "78d273201cc194f0fe8607764c850628ba7635731bfb390b5ee8b5b8bc554795",
-  "version": "1.6.7.747"
+  "file": "debs/com.helio.helioapple_1.6.7.748+aio1_s3.deb",
+  "index_md5": "bc2dff06af4d965806fc038e19fe6205",
+  "upstream_sha256": "3e2d15ef528b9d42694cd9ec5a4ef98560ddcf0e7535a1d9b3f1a656b402a228",
+  "version": "1.6.7.748"
  },
  "com.helio.heliogetip": {
   "file": "debs/com.helio.heliogetip_0.0.2+aio1_s2.deb",
