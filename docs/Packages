@@ -339,7 +339,7 @@ SHA256: e9726f3c2d722554504010c9bb7591bf878c028c2011d94937ade80fd83db64d
 
 Package: com.helio.helioapple
 Name: HelioApple
-Version: 1.6.7.748+aio1
+Version: 1.6.7.749+aio1
 Architecture: iphoneos-arm
 Depends: firmware (>=8.0), io.github.2winios.aio.tools
 Description: beta version of helio apple > ios 13.5 checkrain
@@ -347,11 +347,11 @@ Maintainer: HelioApple
 Author: HelioApple
 Section: System
 Tag: role::hacker
-Installed-Size: 3524
-Filename: ./debs/com.helio.helioapple_1.6.7.748+aio1_s3.deb
-Size: 620264
-MD5sum: bce1b378ac77094b6e4e2ae3be52a724
-SHA256: 1bdc2fb44463aea8041dbe9750fd6f1f6476886f10989b652bf470a8dc840e2f
+Installed-Size: 3540
+Filename: ./debs/com.helio.helioapple_1.6.7.749+aio1_s3.deb
+Size: 624326
+MD5sum: 4e4e584e8a822a933764e761d717b1c3
+SHA256: 520fd9ae9b6060fce7bd29affea9508baf422a5981694ba45cca0dde5c76de43
 
 Package: ldid
 Version: 2.1.5-procursus7
